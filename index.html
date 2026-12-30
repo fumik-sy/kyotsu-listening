@@ -5,22 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>共通テスト リスニング直前対策（大問1〜3）</title>
   <style>
+    /* ==========================================
+       Duolingo Dark Mode Theme
+       ========================================== */
     :root {
-      --bg-base: #0f172a;
-      --bg-card: #1e293b;
-      --bg-card-deep: #0b1120;
-      --border: #334155;
-      --teal: #14b8a6;
-      --teal-dark: #0f766e;
-      --teal-soft: rgba(20, 184, 166, 0.16);
-      --rose: #f43f5e;
-      --rose-soft: rgba(244, 63, 94, 0.16);
-      --text-main: #f1f5f9;
-      --text-sub: #94a3b8;
-      --text-muted: #64748b;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
+      --bg-base: #131f24;
+      --bg-card: #1d2b31;
+      --bg-card-deep: #131f24;
+      --border: #37464f;
+      --border-light: #4a5b66;
+
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-soft: rgba(88, 204, 2, 0.16);
+
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --blue-soft: rgba(28, 176, 246, 0.16);
+
+      --red: #ff4b4b;
+      --red-dark: #ea2b2b;
+      --red-soft: rgba(255, 75, 75, 0.16);
+
+      --orange: #ff9600;
+      --orange-soft: rgba(255, 150, 0, 0.16);
+
+      --text-main: #ffffff;
+      --text-sub: #afbfca;
+      --text-muted: #778994;
+
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
 
     * {
@@ -40,7 +56,7 @@
 
     body {
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
     }
 
     /* Header */
@@ -48,69 +64,95 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.96);
-      border-bottom: 1px solid var(--border);
+      background: rgba(19, 31, 36, 0.96);
+      border-bottom: 2px solid var(--border);
       backdrop-filter: blur(8px);
     }
 
     .header-top {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 10px 14px 8px;
+      padding: 12px 16px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .app-title-group {
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
     .app-title {
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--text-main);
       margin: 0;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .header-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .app-subtitle {
       font-size: 11px;
-      color: var(--teal);
+      color: var(--text-sub);
       margin: 0;
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    #countdown-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange);
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 150, 0, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      line-height: 1.4;
     }
 
     .btn-backup {
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #26333a;
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.08s, border-bottom-width 0.08s;
     }
 
     .btn-backup:active {
-      transform: scale(0.96);
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
     /* Year Bar */
     .year-bar {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 0 14px 10px;
+      padding: 0 16px 12px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 8px;
     }
 
     .year-btn {
@@ -118,28 +160,35 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 6px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      padding: 9px 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #26333a;
       background: var(--bg-card);
       color: var(--text-sub);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      transition: all 0.1s;
+    }
+
+    .year-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
     .year-btn.active {
-      background: var(--teal);
-      color: #062825;
-      border-color: var(--teal);
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+      border-bottom-color: var(--blue-dark);
     }
 
     .audio-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #22c55e;
+      background: var(--green);
       display: none;
     }
 
@@ -148,14 +197,14 @@
     }
 
     .year-btn.active .audio-dot {
-      background: #064e3b;
+      background: #ffffff;
     }
 
     /* Container */
     .container {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
-      padding: 12px 14px 20px;
+      padding: 16px 16px 24px;
     }
 
     .tab-panel {
@@ -169,66 +218,72 @@
     /* Card Surface */
     .panel {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .panel-title {
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
-      color: #ffffff;
-      margin: 0 0 8px 0;
+      color: var(--text-main);
+      margin: 0 0 12px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    /* Buttons & Inputs */
+    /* 3D Tactile Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 8px 12px;
+      gap: 6px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--bg-card-deep);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid #26333a;
+      background: var(--bg-card);
       color: var(--text-main);
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
+      transition: transform 0.08s, border-bottom-width 0.08s, filter 0.15s;
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: translateY(2px);
+      border-bottom-width: 2px;
     }
 
     .btn-primary {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #062825;
+      background: var(--green);
+      border-color: var(--green);
+      border-bottom-color: var(--green-dark);
+      color: #ffffff;
     }
 
     .btn-soft-teal {
-      background: var(--teal-soft);
-      border-color: rgba(20, 184, 166, 0.45);
-      color: #5eead4;
+      background: var(--blue-soft);
+      border-color: rgba(28, 176, 246, 0.55);
+      border-bottom-color: var(--blue-dark);
+      color: #70d2ff;
     }
 
     .btn-soft-rose {
-      background: var(--rose-soft);
-      border-color: rgba(244, 63, 94, 0.45);
-      color: #fda4af;
+      background: var(--red-soft);
+      border-color: rgba(255, 75, 75, 0.55);
+      border-bottom-color: var(--red-dark);
+      color: #ff8a8a;
     }
 
     .btn-sm {
-      padding: 5px 9px;
-      font-size: 11px;
+      padding: 7px 11px;
+      font-size: 12px;
       border-radius: var(--radius-sm);
+      border-bottom-width: 3px;
     }
 
     .btn-full {
@@ -238,17 +293,18 @@
     input[type="text"], textarea, select {
       width: 100%;
       background: var(--bg-card-deep);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-md);
       color: var(--text-main);
-      padding: 9px 11px;
-      font-size: 13px;
+      padding: 11px 13px;
+      font-size: 14px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.15s;
     }
 
     input[type="text"]:focus, textarea:focus, select:focus {
-      border-color: var(--teal);
+      border-color: var(--blue);
     }
 
     textarea {
@@ -257,107 +313,107 @@
     }
 
     /* File Upload */
-    .file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .file-name {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-sub);
       word-break: break-all;
-      margin-top: 6px;
+      margin-top: 2px;
+      margin-bottom: 4px;
     }
 
     /* Player */
     .seek-wrap {
-      margin: 10px 0 6px;
+      margin: 14px 0 8px;
     }
 
     input[type="range"].seek-bar {
       width: 100%;
-      accent-color: var(--teal);
-      height: 6px;
+      accent-color: var(--green);
+      height: 8px;
       cursor: pointer;
     }
 
     .time-row {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-sub);
       font-variant-numeric: tabular-nums;
+      margin-top: 4px;
     }
 
     .player-controls {
       display: grid;
-      grid-template-columns: 1fr 1.5fr 1fr;
-      gap: 8px;
-      margin: 12px 0;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .player-controls .btn-primary {
+      font-size: 15px;
+      padding: 12px 16px;
     }
 
     .speed-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .speed-btn {
       flex: 1;
-      padding: 6px 4px;
+      padding: 8px 4px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--bg-card-deep);
       color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .speed-btn.active {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      color: #5eead4;
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: #70d2ff;
     }
 
     /* A-B Repeat */
     .ab-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .ab-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
     .memo-form {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 2px solid var(--border);
     }
 
     .memo-item {
       background: var(--bg-card-deep);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 10px;
-      margin-bottom: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .memo-item:last-child {
@@ -372,40 +428,40 @@
 
     .memo-range {
       display: inline-block;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      color: #5eead4;
-      background: var(--teal-soft);
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-bottom: 3px;
+      color: #70d2ff;
+      background: var(--blue-soft);
+      padding: 3px 8px;
+      border-radius: 8px;
+      margin-bottom: 5px;
       font-variant-numeric: tabular-nums;
     }
 
     .memo-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
     }
 
     .memo-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-sub);
-      margin-top: 2px;
+      margin-top: 3px;
       white-space: pre-wrap;
     }
 
     /* Collapsible Recorder */
     details.recorder-box {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 10px 14px;
+      padding: 14px 16px;
     }
 
     details.recorder-box summary {
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       color: var(--text-sub);
       cursor: pointer;
       list-style: none;
@@ -415,19 +471,19 @@
     }
 
     .recorder-body {
-      margin-top: 10px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     /* Script Tab */
     .script-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
 
     .script-card-head {
@@ -435,62 +491,63 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
     }
 
     .script-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      color: #5eead4;
-      background: var(--teal-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
+      color: #70d2ff;
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .script-line {
-      padding: 7px 0;
-      border-bottom: 1px dashed rgba(51, 65, 85, 0.7);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
 
     .script-line:last-child {
       border-bottom: none;
-      padding-bottom: 0;
+      padding-bottom: 2px;
     }
 
     .script-text {
-      font-size: 13px;
-      color: #e2e8f0;
-      flex: 1;
-      min-width: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.55;
     }
 
     .script-actions {
       display: flex;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 8px;
+      justify-content: flex-end;
     }
 
     /* Flashcards */
     .progress-bar-bg {
       width: 100%;
-      height: 8px;
+      height: 14px;
       background: var(--bg-card-deep);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 8px;
+      border: 2px solid var(--border);
     }
 
     .progress-bar-fill {
       height: 100%;
-      background: var(--teal);
+      background: var(--green);
+      border-radius: 999px;
       width: 0%;
-      transition: width 0.25s ease;
+      transition: width 0.3s ease;
     }
 
     .pill-row {
@@ -499,146 +556,157 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .pill-group {
       display: inline-flex;
       background: var(--bg-card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
+      padding: 3px;
+      gap: 3px;
     }
 
     .pill-btn {
       border: none;
       background: transparent;
       color: var(--text-sub);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .pill-btn.active {
-      background: var(--teal);
-      color: #062825;
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .fc-box {
       background: var(--bg-card);
       border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      min-height: 220px;
-      padding: 16px;
+      border-bottom: 5px solid #26333a;
+      border-radius: 24px;
+      min-height: 250px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s, background 0.2s, transform 0.08s;
+    }
+
+    .fc-box:active {
+      transform: translateY(2px);
     }
 
     .fc-box.flipped {
-      border-color: var(--teal);
-      background: #102a2e;
+      border-color: var(--green);
+      border-bottom-color: var(--green-dark);
+      background: #172b1e;
     }
 
     .fc-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
+      font-weight: 800;
       color: var(--text-sub);
     }
 
     .fc-tag {
       background: var(--bg-card-deep);
-      color: #5eead4;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 10px;
+      color: #70d2ff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      border: 1px solid var(--border);
     }
 
     .fc-front-text {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 800;
       color: #ffffff;
       text-align: center;
-      margin: 24px 0;
+      margin: 30px 0;
       word-break: break-word;
+      letter-spacing: 0.01em;
     }
 
     .fc-back-meaning {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: #ffffff;
       text-align: center;
-      margin: 12px 0;
+      margin: 14px 0;
     }
 
     .fc-example-box {
       background: var(--bg-card-deep);
-      border: 1px solid rgba(20, 184, 166, 0.35);
+      border: 2px solid rgba(88, 204, 2, 0.35);
       border-radius: var(--radius-md);
-      padding: 10px;
-      margin-top: 8px;
+      padding: 12px;
+      margin-top: 10px;
     }
 
     .fc-example-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      color: #5eead4;
-      margin-bottom: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 6px;
     }
 
     .fc-example-text {
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 600;
       color: #e2e8f0;
       margin: 0;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     mark.hl {
-      background: rgba(20, 184, 166, 0.35);
-      color: #99f6e4;
-      padding: 0 3px;
-      border-radius: 4px;
-      font-weight: 700;
+      background: rgba(88, 204, 2, 0.28);
+      color: #b7ff75;
+      padding: 1px 4px;
+      border-radius: 6px;
+      font-weight: 800;
     }
 
     .fc-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 12px;
-      font-size: 11px;
+      margin-top: 16px;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-sub);
     }
 
     .fc-judge-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 0.8fr;
-      gap: 8px;
-      margin-top: 10px;
+      grid-template-columns: 1fr 1fr 0.85fr;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .card-list-item {
       background: var(--bg-card-deep);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 9px 10px;
-      margin-bottom: 7px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .card-list-item:last-child {
@@ -646,16 +714,16 @@
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       display: inline-block;
       margin-right: 6px;
       flex-shrink: 0;
     }
 
-    .status-dot.done { background: var(--teal); }
-    .status-dot.todo { background: var(--rose); }
+    .status-dot.done { background: var(--green); }
+    .status-dot.todo { background: var(--red); }
 
     .hidden { display: none !important; }
 
@@ -666,18 +734,18 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.98);
-      border-top: 1px solid var(--border);
+      background: rgba(19, 31, 36, 0.98);
+      border-top: 2px solid var(--border);
       backdrop-filter: blur(8px);
     }
 
     .bottom-nav-inner {
-      max-width: 640px;
+      max-width: 600px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
-      gap: 4px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+      gap: 8px;
     }
 
     .nav-btn {
@@ -685,20 +753,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      border: none;
+      gap: 3px;
+      border: 2px solid transparent;
       background: transparent;
       color: var(--text-sub);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 4px;
       border-radius: var(--radius-md);
       cursor: pointer;
     }
 
     .nav-btn.active {
-      color: var(--teal);
-      background: var(--teal-soft);
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-color: rgba(28, 176, 246, 0.45);
     }
 
     /* Modal */
@@ -721,26 +790,26 @@
       width: 100%;
       max-width: 420px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: 84px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
-      background: #0f766e;
+      background: var(--green);
       color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 18px;
       border-radius: 999px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
       opacity: 0;
@@ -755,43 +824,46 @@
     }
 
     .muted-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-sub);
       margin: 0;
+      line-height: 1.5;
     }
 
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .row-end {
       display: flex;
       justify-content: flex-end;
-      gap: 6px;
+      gap: 8px;
     }
 
     .empty-msg {
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-sub);
-      padding: 14px 8px;
+      padding: 18px 8px;
     }
   </style>
 
-<meta name="theme-color" content="#0f172a">
-<link rel="manifest" href="./manifest.json">
-
+  <meta name="theme-color" content="#131f24">
+  <link rel="manifest" href="./manifest.json">
 </head>
 <body>
   <!-- 上部ヘッダー -->
   <header class="app-header">
     <div class="header-top">
       <div class="app-title-group">
-        <h1 class="app-title">共通テスト リスニング対策</h1>
-        <p class="app-subtitle">大問1〜3 ｜ R8・R7・R6 連動版</p>
-        <div id="countdown-badge" style="font-size:12px; font-weight:bold; color:#14b8a6; background:rgba(20,184,166,0.15); padding:4px 10px; border-radius:999px; display:inline-block; margin-top:4px;"></div>
+        <h1 class="app-title">共通テスト リスニング</h1>
+        <div class="header-meta-row">
+          <p class="app-subtitle">大問1〜3 ｜ R8・R7・R6</p>
+          <div id="countdown-badge"></div>
+        </div>
       </div>
       <button id="open-backup-btn" class="btn-backup" type="button">
         <span>⇄</span>
@@ -911,7 +983,7 @@
       <div class="panel">
         <div class="panel-title">
           <span id="mastery-title">習得率（R8）</span>
-          <span id="mastery-text" style="color:#5eead4; font-size:12px;">0 / 0 (0%)</span>
+          <span id="mastery-text" style="color:var(--green); font-size:13px;">0 / 0 (0%)</span>
         </div>
         <div class="progress-bar-bg">
           <div id="mastery-bar" class="progress-bar-fill"></div>
@@ -943,7 +1015,7 @@
           <span>📋 一括登録（1行1カード）</span>
           <button id="copy-template-btn" class="btn btn-sm" type="button">例をコピー</button>
         </div>
-        <p class="muted-note" style="margin-bottom:8px;">
+        <p class="muted-note" style="margin-bottom:10px;">
           形式：<strong>単語・フレーズ | 意味 | スクリプトの一文 | 大問</strong>（タブ区切りも可・後ろ2項目は省略可）
         </p>
         <div class="form-stack">
@@ -964,7 +1036,7 @@
       <div id="add-card-panel" class="panel hidden">
         <div class="panel-title">
           <span>新しいカードを追加</span>
-          <select id="add-section-select" style="width:auto; padding:4px 8px; font-size:11px;">
+          <select id="add-section-select" style="width:auto; padding:6px 10px; font-size:12px;">
             <option value="第1問A">第1問A</option>
             <option value="第1問B">第1問B</option>
             <option value="第2問">第2問</option>
@@ -990,7 +1062,7 @@
       <!-- フラッシュカード本体 -->
       <div id="fc-box" class="fc-box">
         <div class="fc-meta">
-          <div style="display:flex; gap:5px;">
+          <div style="display:flex; gap:6px;">
             <span id="fc-year-tag" class="fc-tag">R8</span>
             <span id="fc-sec-tag" class="fc-tag">第1問A</span>
           </div>
@@ -1006,7 +1078,7 @@
           <div id="fc-example-box" class="fc-example-box hidden">
             <div class="fc-example-head">
               <span>スクリプトの一文</span>
-              <button id="fc-example-speak-btn" class="btn btn-sm" type="button" style="padding:2px 7px; font-size:10px;">🔊 例文再生</button>
+              <button id="fc-example-speak-btn" class="btn btn-sm" type="button" style="padding:3px 8px; font-size:11px;">🔊 例文再生</button>
             </div>
             <p id="fc-example-text" class="fc-example-text"></p>
           </div>
@@ -1020,12 +1092,12 @@
 
       <div class="fc-judge-row">
         <button id="fc-todo-btn" class="btn btn-soft-rose" type="button">✕ まだ</button>
-        <button id="fc-done-btn" class="btn btn-soft-teal" type="button">○ 覚えた</button>
+        <button id="fc-done-btn" class="btn btn-primary" type="button">○ 覚えた</button>
         <button id="fc-next-btn" class="btn" type="button">次へ →</button>
       </div>
 
       <!-- 登録済み一覧 -->
-      <div class="panel" style="margin-top:12px;">
+      <div class="panel" style="margin-top:16px;">
         <div class="panel-title">
           <span id="card-list-title">登録カード一覧（R8）</span>
           <span id="card-list-count" class="muted-note">0件</span>
@@ -1039,16 +1111,16 @@
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button type="button" class="nav-btn active" data-tab="shadow">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
         <span>シャドーイング</span>
       </button>
       <button type="button" class="nav-btn" data-tab="script">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>スクリプト</span>
       </button>
       <button type="button" class="nav-btn" data-tab="cards">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        <span>フラッシュカード</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>単語カード</span>
       </button>
     </div>
   </nav>
@@ -1076,7 +1148,7 @@
   <!-- 確認モーダル -->
   <div id="confirm-modal" class="modal-backdrop">
     <div class="modal-card">
-      <div id="confirm-message" style="font-size:13px; font-weight:700; color:#fff;">よろしいですか？</div>
+      <div id="confirm-message" style="font-size:14px; font-weight:800; color:#fff;">よろしいですか？</div>
       <div class="row-end">
         <button id="confirm-cancel-btn" class="btn btn-sm" type="button">キャンセル</button>
         <button id="confirm-ok-btn" class="btn btn-soft-rose btn-sm" type="button">削除する</button>
@@ -1666,12 +1738,12 @@
           info.style.minWidth = '0';
           info.style.flex = '1';
           info.innerHTML =
-            '<div style="display:flex; align-items:center; gap:4px; overflow:hidden;">' +
+            '<div style="display:flex; align-items:center; gap:5px; overflow:hidden;">' +
               '<span class="status-dot ' + (c.done ? 'done' : 'todo') + '"></span>' +
               '<span class="fc-tag" style="flex-shrink:0;">' + escapeHtml(c.year) + ' ' + escapeHtml(c.section || '') + '</span>' +
-              '<strong style="font-size:12px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(c.front) + '</strong>' +
+              '<strong style="font-size:13px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(c.front) + '</strong>' +
             '</div>' +
-            '<div style="font-size:11px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">' + escapeHtml(c.back) + '</div>';
+            '<div style="font-size:12px; color:#afbfca; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:3px;">' + escapeHtml(c.back) + '</div>';
 
           const del = document.createElement('button');
           del.type = 'button';
@@ -2194,35 +2266,34 @@
     })();
   </script>
 
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js')
-        .then(() => console.log('Service Worker registered'))
-        .catch((err) => console.log('Service Worker failed:', err));
-    });
-  }
-</script>
-
-<script>
-  (function() {
-    // 試験日を設定（例：2027年1月16日）
-    const examDate = new Date('2027-01-16T00:00:00+09:00');
-    const now = new Date();
-    const diffTime = examDate - now;
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    const el = document.getElementById('countdown-badge');
-    if (el) {
-      if (diffDays > 0) {
-        el.textContent = `本番まで あと ${diffDays} 日`;
-      } else if (diffDays === 0) {
-        el.textContent = 'いよいよ本番当日！';
-      } else {
-        el.textContent = 'お疲れさまでした！';
-      }
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(() => console.log('Service Worker registered'))
+          .catch((err) => console.log('Service Worker failed:', err));
+      });
     }
-  })();
-</script>
+  </script>
 
+  <script>
+    (function() {
+      // 試験日を設定（2027年1月16日）
+      const examDate = new Date('2027-01-16T00:00:00+09:00');
+      const now = new Date();
+      const diffTime = examDate - now;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdown-badge');
+      if (el) {
+        if (diffDays > 0) {
+          el.textContent = `🔥 本番まで あと ${diffDays} 日`;
+        } else if (diffDays === 0) {
+          el.textContent = 'いよいよ本番当日！';
+        } else {
+          el.textContent = 'お疲れさまでした！';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
