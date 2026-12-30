@@ -1,0 +1,24 @@
+{
+  "name": "共通テスト リスニング直前対策（大問1〜3）",
+  "short_name": "共テリスニング",
+  "description": "R6〜R8 共通テスト英語リスニング（第1問〜第3問）のシャドーイング＆フラッシュカード対策アプリ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M256 112c-79.5 0-144 64.5-144 144v96c0 26.5 21.5 48 48 48h32v-128h-48v-16c0-61.9 50.1-112 112-112s112 50.1 112 112v16h-48v128h32c26.5 0 48-21.5 48-48v-96c0-79.5-64.5-144-144-144z' fill='%2314b8a6'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Cpath d='M256 112c-79.5 0-144 64.5-144 144v96c0 26.5 21.5 48 48 48h32v-128h-48v-16c0-61.9 50.1-112 112-112s112 50.1 112 112v16h-48v128h32c26.5 0 48-21.5 48-48v-96c0-79.5-64.5-144-144-144z' fill='%2314b8a6'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>共通テスト リスニング直前対策（大問1〜3）</title>
+  <style>
+    :root {
+      --bg-base: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-deep: #0b1120;
+      --border: #334155;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .header-top {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-title-group {
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-subtitle {
+      font-size: 11px;
+      color: var(--teal);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .btn-backup {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-backup:active {
+      transform: scale(0.96);
+    }
+
+    /* Year Bar */
+    .year-bar {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 14px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .year-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .year-btn.active {
+      background: var(--teal);
+      color: #062825;
+      border-color: var(--teal);
+    }
+
+    .audio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: none;
+    }
+
+    .audio-dot.visible {
+      display: inline-block;
+    }
+
+    .year-btn.active .audio-dot {
+      background: #064e3b;
+    }
+
+    /* Container */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Card Surface */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card-deep);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #062825;
+    }
+
+    .btn-soft-teal {
+      background: var(--teal-soft);
+      border-color: rgba(20, 184, 166, 0.45);
+      color: #5eead4;
+    }
+
+    .btn-soft-rose {
+      background: var(--rose-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg-card-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--teal);
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* File Upload */
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-name {
+      font-size: 11px;
+      color: var(--text-sub);
+      word-break: break-all;
+      margin-top: 6px;
+    }
+
+    /* Player */
+    .seek-wrap {
+      margin: 10px 0 6px;
+    }
+
+    input[type="range"].seek-bar {
+      width: 100%;
+      accent-color: var(--teal);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .player-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .speed-btn {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card-deep);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: #5eead4;
+    }
+
+    /* A-B Repeat */
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ab-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .memo-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .memo-item {
+      background: var(--bg-card-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .memo-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .memo-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .memo-range {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #5eead4;
+      background: var(--teal-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .memo-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .memo-note {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: pre-wrap;
+    }
+
+    /* Collapsible Recorder */
+    details.recorder-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+    }
+
+    details.recorder-box summary {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .recorder-body {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Script Tab */
+    .script-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .script-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .script-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5eead4;
+      background: var(--teal-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .script-line {
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(51, 65, 85, 0.7);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .script-line:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .script-text {
+      font-size: 13px;
+      color: #e2e8f0;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .script-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Flashcards */
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-card-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--teal);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--teal);
+      color: #062825;
+    }
+
+    .fc-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      min-height: 220px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .fc-box.flipped {
+      border-color: var(--teal);
+      background: #102a2e;
+    }
+
+    .fc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .fc-tag {
+      background: var(--bg-card-deep);
+      color: #5eead4;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .fc-front-text {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      margin: 24px 0;
+      word-break: break-word;
+    }
+
+    .fc-back-meaning {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .fc-example-box {
+      background: var(--bg-card-deep);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .fc-example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #5eead4;
+      margin-bottom: 4px;
+    }
+
+    .fc-example-text {
+      font-size: 12px;
+      color: #e2e8f0;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    mark.hl {
+      background: rgba(20, 184, 166, 0.35);
+      color: #99f6e4;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .fc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .fc-judge-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 0.8fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .card-list-item {
+      background: var(--bg-card-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-list-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .status-dot.done { background: var(--teal); }
+    .status-dot.todo { background: var(--rose); }
+
+    .hidden { display: none !important; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .muted-note {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin: 0;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row-end {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      padding: 14px 8px;
+    }
+  </style>
+
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="./manifest.json">
+
+</head>
+<body>
+  <!-- 上部ヘッダー -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="app-title-group">
+        <h1 class="app-title">共通テスト リスニング対策</h1>
+        <p class="app-subtitle">大問1〜3 ｜ R8・R7・R6 連動版</p>
+      </div>
+      <button id="open-backup-btn" class="btn-backup" type="button">
+        <span>⇄</span>
+        <span>引き継ぎ</span>
+      </button>
+    </div>
+    <div class="year-bar">
+      <button type="button" class="year-btn active" data-year="R8">
+        <span>R8</span><span class="audio-dot" id="dot-R8"></span>
+      </button>
+      <button type="button" class="year-btn" data-year="R7">
+        <span>R7</span><span class="audio-dot" id="dot-R7"></span>
+      </button>
+      <button type="button" class="year-btn" data-year="R6">
+        <span>R6</span><span class="audio-dot" id="dot-R6"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: シャドーイング ==================== -->
+    <section id="tab-shadow" class="tab-panel active">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="audio-panel-title">R8 の音声データ</span>
+          <label class="btn btn-soft-teal btn-sm" for="audio-file-input">
+            MP3を読み込む
+          </label>
+          <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+        </div>
+        <div id="audio-file-name" class="file-name">音声が未登録です（読み込むと端末内に自動保存されます）</div>
+        <audio id="main-audio" preload="metadata"></audio>
+
+        <div class="seek-wrap">
+          <input id="seek-bar" class="seek-bar" type="range" min="0" max="100" step="0.1" value="0" />
+          <div class="time-row">
+            <span id="current-time">00:00</span>
+            <span id="duration-time">00:00</span>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button id="rewind-btn" class="btn" type="button">-5秒</button>
+          <button id="play-pause-btn" class="btn btn-primary" type="button">再生</button>
+          <button id="forward-btn" class="btn" type="button">+5秒</button>
+        </div>
+
+        <div class="speed-row">
+          <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+          <button type="button" class="speed-btn" data-speed="0.9">0.9x</button>
+          <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+          <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+        </div>
+      </div>
+
+      <!-- A-B リピート & メモ保存 -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>A-B リピート</span>
+          <span id="ab-status" class="script-badge">未設定</span>
+        </div>
+        <div class="ab-grid">
+          <button id="set-a-btn" class="btn" type="button">A点を設定</button>
+          <button id="set-b-btn" class="btn" type="button">B点を設定</button>
+        </div>
+        <div class="ab-actions">
+          <button id="toggle-loop-btn" class="btn btn-soft-teal" type="button">ループ: OFF</button>
+          <button id="clear-ab-btn" class="btn" type="button">A-B解除</button>
+        </div>
+
+        <div class="memo-form">
+          <input id="memo-label-input" type="text" placeholder="ラベル（例：問12 チケットの列）" />
+          <textarea id="memo-note-input" rows="2" placeholder="メモ（任意：聞き取りにくかった音や表現など）"></textarea>
+          <button id="save-memo-btn" class="btn btn-primary btn-full" type="button">現在のA-B区間をメモ保存</button>
+        </div>
+      </div>
+
+      <!-- 保存済みA-Bメモ一覧 -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="memo-list-title">保存済み区間メモ（R8）</span>
+          <span id="memo-count" class="muted-note">0件</span>
+        </div>
+        <div id="memo-list"></div>
+      </div>
+
+      <!-- 簡易録音 -->
+      <details class="recorder-box">
+        <summary>
+          <span>自分の声を録音・聞き比べ（任意）</span>
+          <span id="rec-status" class="muted-note">待機中</span>
+        </summary>
+        <div class="recorder-body">
+          <div class="ab-grid">
+            <button id="rec-start-btn" class="btn btn-soft-rose" type="button">録音開始</button>
+            <button id="rec-stop-btn" class="btn" type="button" disabled>停止</button>
+          </div>
+          <audio id="rec-audio" controls class="hidden" style="width:100%; height:36px;"></audio>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: スクリプト ==================== -->
+    <section id="tab-script" class="tab-panel">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="script-title">R8 英文スクリプト（問1〜17）</span>
+          <button id="stop-tts-btn" class="btn btn-sm" type="button">読み上げ停止</button>
+        </div>
+        <p class="muted-note">各行の「再生」で合成音声を確認、「+ カード」で例文付きのフラッシュカードを作成できます。</p>
+      </div>
+      <div id="script-container"></div>
+    </section>
+
+    <!-- ==================== TAB 3: フラッシュカード ==================== -->
+    <section id="tab-cards" class="tab-panel">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="mastery-title">習得率（R8）</span>
+          <span id="mastery-text" style="color:#5eead4; font-size:12px;">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="mastery-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-scope="year" id="scope-year-btn">R8のみ</button>
+          <button type="button" class="pill-btn" data-scope="all">全年度</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button id="toggle-bulk-btn" class="btn btn-soft-teal btn-sm" type="button">📋 一括登録</button>
+          <button id="toggle-add-btn" class="btn btn-sm" type="button">+ 1件追加</button>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-filter="all">すべて</button>
+          <button type="button" class="pill-btn" data-filter="todo">まだ</button>
+          <button type="button" class="pill-btn" data-filter="done">覚えた</button>
+        </div>
+      </div>
+
+      <!-- 一括登録フォーム -->
+      <div id="bulk-panel" class="panel hidden">
+        <div class="panel-title">
+          <span>📋 一括登録（1行1カード）</span>
+          <button id="copy-template-btn" class="btn btn-sm" type="button">例をコピー</button>
+        </div>
+        <p class="muted-note" style="margin-bottom:8px;">
+          形式：<strong>単語・フレーズ | 意味 | スクリプトの一文 | 大問</strong>（タブ区切りも可・後ろ2項目は省略可）
+        </p>
+        <div class="form-stack">
+          <select id="bulk-year-select">
+            <option value="R8">登録先：R8</option>
+            <option value="R7">登録先：R7</option>
+            <option value="R6">登録先：R6</option>
+          </select>
+          <textarea id="bulk-textarea" rows="5" placeholder="never hesitate to | ためらわずに〜する | Fred loves dancing, so he never hesitates to perform for his classmates. | 第1問A"></textarea>
+          <div class="row-end">
+            <button id="cancel-bulk-btn" class="btn btn-sm" type="button">閉じる</button>
+            <button id="submit-bulk-btn" class="btn btn-primary btn-sm" type="button">まとめて登録</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 単体カード追加フォーム -->
+      <div id="add-card-panel" class="panel hidden">
+        <div class="panel-title">
+          <span>新しいカードを追加</span>
+          <select id="add-section-select" style="width:auto; padding:4px 8px; font-size:11px;">
+            <option value="第1問A">第1問A</option>
+            <option value="第1問B">第1問B</option>
+            <option value="第2問">第2問</option>
+            <option value="第3問">第3問</option>
+          </select>
+        </div>
+        <div class="form-stack">
+          <select id="add-year-select">
+            <option value="R8">R8</option>
+            <option value="R7">R7</option>
+            <option value="R6">R6</option>
+          </select>
+          <input id="add-front-input" type="text" placeholder="単語・フレーズ（例：wait in line）" />
+          <input id="add-back-input" type="text" placeholder="意味・メモ（例：列に並んで待つ）" />
+          <textarea id="add-example-input" rows="2" placeholder="スクリプトの一文（任意）"></textarea>
+          <div class="row-end">
+            <button id="cancel-add-btn" class="btn btn-sm" type="button">閉じる</button>
+            <button id="submit-add-btn" class="btn btn-primary btn-sm" type="button">保存する</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- フラッシュカード本体 -->
+      <div id="fc-box" class="fc-box">
+        <div class="fc-meta">
+          <div style="display:flex; gap:5px;">
+            <span id="fc-year-tag" class="fc-tag">R8</span>
+            <span id="fc-sec-tag" class="fc-tag">第1問A</span>
+          </div>
+          <span id="fc-index">0 / 0</span>
+        </div>
+
+        <div id="fc-front-view">
+          <div id="fc-front-text" class="fc-front-text">カードがありません</div>
+        </div>
+
+        <div id="fc-back-view" class="hidden">
+          <div id="fc-back-meaning" class="fc-back-meaning">---</div>
+          <div id="fc-example-box" class="fc-example-box hidden">
+            <div class="fc-example-head">
+              <span>スクリプトの一文</span>
+              <button id="fc-example-speak-btn" class="btn btn-sm" type="button" style="padding:2px 7px; font-size:10px;">🔊 例文再生</button>
+            </div>
+            <p id="fc-example-text" class="fc-example-text"></p>
+          </div>
+        </div>
+
+        <div class="fc-footer">
+          <button id="fc-speak-btn" class="btn btn-sm" type="button">🔊 発音</button>
+          <span id="fc-hint">タップして答えを見る</span>
+        </div>
+      </div>
+
+      <div class="fc-judge-row">
+        <button id="fc-todo-btn" class="btn btn-soft-rose" type="button">✕ まだ</button>
+        <button id="fc-done-btn" class="btn btn-soft-teal" type="button">○ 覚えた</button>
+        <button id="fc-next-btn" class="btn" type="button">次へ →</button>
+      </div>
+
+      <!-- 登録済み一覧 -->
+      <div class="panel" style="margin-top:12px;">
+        <div class="panel-title">
+          <span id="card-list-title">登録カード一覧（R8）</span>
+          <span id="card-list-count" class="muted-note">0件</span>
+        </div>
+        <div id="card-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 下部ナビゲーション -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" data-tab="shadow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <span>シャドーイング</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="script">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>スクリプト</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="cards">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span>フラッシュカード</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 引き継ぎモーダル -->
+  <div id="backup-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="panel-title" style="margin:0;">
+        <span>⇄ データの引き継ぎ・バックアップ</span>
+        <button id="close-backup-btn" class="btn btn-sm" type="button">✕</button>
+      </div>
+      <p class="muted-note">
+        PCで設定した音声・A-Bメモ・フラッシュカードをJSONファイルで書き出し、スマホで読み込んでそのまま復元できます。
+      </p>
+      <button id="export-full-btn" class="btn btn-primary btn-full" type="button">📤 全データを書き出し（音声含む）</button>
+      <button id="export-lite-btn" class="btn btn-soft-teal btn-full" type="button">📄 メモ＆カードのみ書き出し（軽量）</button>
+      <label class="btn btn-full" for="import-file-input" style="cursor:pointer;">
+        📥 データを読み込み（復元）
+      </label>
+      <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+      <p id="backup-status" class="muted-note" style="text-align:center;"></p>
+    </div>
+  </div>
+
+  <!-- 確認モーダル -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="confirm-message" style="font-size:13px; font-weight:700; color:#fff;">よろしいですか？</div>
+      <div class="row-end">
+        <button id="confirm-cancel-btn" class="btn btn-sm" type="button">キャンセル</button>
+        <button id="confirm-ok-btn" class="btn btn-soft-rose btn-sm" type="button">削除する</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. 初期データ（R8 / R7 / R6 第1問A〜第3問）
+      // ==========================================
+      const SCRIPTS = {
+        R8: [
+          { q: '問1', sec: '第1問A', lines: ["W: Fred loves dancing, so he never hesitates to perform for his classmates."] },
+          { q: '問2', sec: '第1問A', lines: ["W: My son is sick. I'm afraid that I can't come into work today."] },
+          { q: '問3', sec: '第1問A', lines: ["W: I'll never forget the time when David first tried skating. He was so scared."] },
+          { q: '問4', sec: '第1問A', lines: ["W: There must be a solution. Shall we take a break now and talk more afterward?"] },
+          { q: '問5', sec: '第1問B', lines: ["W: Look. The man sitting on the bench next to the statue is wearing a nice hat."] },
+          { q: '問6', sec: '第1問B', lines: ["W: I can't find my ruler. Oh, you have an extra. Can I borrow it?"] },
+          { q: '問7', sec: '第1問B', lines: ["W: Crossing here isn't safe. There's no signal. Let's use the bridge."] },
+          { q: '問8', sec: '第1問B', lines: ["W: The turtle is now leaving the beach after laying and burying her eggs."] },
+          { q: '問9', sec: '第2問', lines: ["M: Look at all those solar panels.", "W: Yeah, I remember rabbits and flowers being there.", "M: There are sheep there now.", "W: And they're staying out of the sun.", "Question: What does the area look like now?"] },
+          { q: '問10', sec: '第2問', lines: ["W: I've been working on my golf form.", "M: In this poor weather?", "W: Yes, I exercise indoors using virtual reality.", "M: You'll improve your swing that way.", "Question: How does the woman practice golf?"] },
+          { q: '問11', sec: '第2問', lines: ["W: Seeds start spreading after this stage.", "M: It's interesting that they can survive underground for years.", "W: But my focus is the stage where the plants bloom.", "M: Mine is before that, when roots and leaves develop.", "Question: Which stage is the woman interested in?"] },
+          { q: '問12', sec: '第3問', lines: ["W: How do you choose what to read?", "M: Easy! I check online reviews, then look at books in the library.", "W: Aren't there too many reviews to read?", "M: Sometimes. That's why it helps to know what you're interested in.", "W: I see. I'll think about that before going to the bookstore."] },
+          { q: '問13', sec: '第3問', lines: ["M: What are you planning for this spring holiday?", "W: I'm hoping to travel abroad this year.", "M: Oh? Not me. I'll go somewhere closer to home.", "W: Really? You don't want to see something new and exciting?", "M: There's so much I still haven't seen around here. That's exciting enough for me."] },
+          { q: '問14', sec: '第3問', lines: ["W: I'd like to apply for membership.", "M: OK. You'll need to submit this form.", "W: Oh, do I need a picture? I don't have one.", "M: You can use that machine. Remember to attach your photo to the form.", "W: Thanks. Can I get my card today?", "M: Yes. You won't have to wait too long."] },
+          { q: '問15', sec: '第3問', lines: ["W: I'm afraid we can't confirm your reservation.", "M: That can't be true. I'm sure I made one.", "W: How did you make it?", "M: On the internet. Look! I printed out the confirmation.", "W: You appear to have made a reservation with the hotel across the street.", "M: Oh, so I did. I'm sorry."] },
+          { q: '問16', sec: '第3問', lines: ["M: I found this bicycle key at the entrance to your shop. Your customer must have dropped it.", "W: Really? We've just opened. How about taking it to the police box?", "M: But it's on the other side of the station.", "W: Yes?", "M: I'd be late for work. Can't I leave it with you?"] },
+          { q: '問17', sec: '第3問', lines: ["M: What time can we have dinner?", "W: Maybe around 7:00?", "M: I thought it'd be an hour earlier than that.", "W: Well, I have an appointment from 5:30 to 6:00 today.", "M: So can you come here right after you're finished?", "W: Sure. It'll take 30 minutes to get there.", "M: Great. Let's have dinner when you arrive."] }
+        ],
+        R7: [
+          { q: '問1', sec: '第1問A', lines: ["M: It was fine this morning when I walked to work, but it's raining now. Can you drive me home, Lily?"] },
+          { q: '問2', sec: '第1問A', lines: ["M: Let's not go swimming until we finish our homework."] },
+          { q: '問3', sec: '第1問A', lines: ["M: Do you have any coins? This ticket machine doesn't accept bills."] },
+          { q: '問4', sec: '第1問A', lines: ["M: I wonder where we'll go on next year's field trip. Not far, I hope."] },
+          { q: '問5', sec: '第1問B', lines: ["M: I'd like that gray one. Not the square one, but the other one, with the white band."] },
+          { q: '問6', sec: '第1問B', lines: ["M: None of those people is wearing gloves, but two are wearing scarves. Is it cold or not?"] },
+          { q: '問7', sec: '第1問B', lines: ["M: Look at that kid being pulled by the dog. Let's help!"] },
+          { q: '問8', sec: '第1問B', lines: ["M: I was expecting to catch lots of fish, so I brought this box. But I only caught a couple."] },
+          { q: '問9', sec: '第2問', lines: ["M: Oh, you have just a few apps on your phone, like me.", "W: Yes. I like it simple.", "M: Right. But you arrange yours at the bottom.", "W: And you put yours at the top.", "Question: Which is the man's smartphone?"] },
+          { q: '問10', sec: '第2問', lines: ["M: Did you say you wanted the one with the rainbow design?", "W: No, the kind with the sunshine mark.", "M: The bottle or the box?", "W: Whichever is cheaper.", "Question: Which item will the man buy?"] },
+          { q: '問11', sec: '第2問', lines: ["W: Shall we take the ocean-view route?", "M: But we have to pick up Josh at the station. And we need gas, too.", "W: What about groceries?", "M: No, we're fine.", "Question: Which route will they probably take?"] },
+          { q: '問12', sec: '第3問', lines: ["M: Look, there's a long line for the tickets.", "W: Don't worry. We're OK.", "M: What do you mean?", "W: I already bought our tickets online. All I have to do is show my smartphone screen.", "M: Oh, great! Thanks. So we don't have to wait in line?", "W: No, we can go straight through."] },
+          { q: '問13', sec: '第3問', lines: ["W: I'm confused. Isn't this the calligraphy classroom?", "M: No, this is the art room. The room you're looking for is on the fourth floor.", "W: Oh, I thought that's where we were.", "M: We're one floor below that. You can take the stairs at the end of the hall.", "W: Right. Thanks."] },
+          { q: '問14', sec: '第3問', lines: ["W: Ready to go home? Let's jump in a taxi.", "M: We should wait for the bus. It's cheaper.", "W: But it takes longer. And the taxi fare is just a bit more than two bus tickets.", "M: True. So it won't cost much more than the bus. All right.", "W: It's getting late. Let's go!"] },
+          { q: '問15', sec: '第3問', lines: ["M: Let's have one more practice before our concert.", "W: Good idea. Let's see when the practice room is available. How about today at 5:00?", "M: Well, it's already 4:30, and we still have time before the performance. It's the day after tomorrow.", "W: So tomorrow at 10:00?", "M: Great. Then we'll be ready for the big day!"] },
+          { q: '問16', sec: '第3問', lines: ["M: Did you collect anything when you were a kid?", "W: I sure did. Seashells.", "M: Nice! There was no ocean where I grew up. I liked collecting baseball cards.", "W: Oh, I loved those! Do you still have them?", "M: Yes, I do. Would you like to see my collection?"] },
+          { q: '問17', sec: '第3問', lines: ["W: Hey, what's wrong?", "M: I left my wallet on the train.", "W: Oh no, that's terrible!", "M: Luckily, I remembered which car I was in and reported it immediately. I got my wallet back later and nothing was missing.", "W: Isn't that good?", "M: Yeah, but it's scary to think that somebody might have all my information."] }
+        ],
+        R6: [
+          { q: '問1', sec: '第1問A', lines: ["W: I have my notebook, but I forgot my pencil. Can I borrow yours?"] },
+          { q: '問2', sec: '第1問A', lines: ["W: You bought me lunch yesterday, Ken. So, shall I buy our movie tickets tonight?"] },
+          { q: '問3', sec: '第1問A', lines: ["W: Do you know how to get to the new city hall? I've only been to the old one."] },
+          { q: '問4', sec: '第1問A', lines: ["W: This pasta I made isn't enough for five people. So, I'll make sandwiches and salad, too."] },
+          { q: '問5', sec: '第1問B', lines: ["W: The season's changing. See, the leaves are falling."] },
+          { q: '問6', sec: '第1問B', lines: ["W: Our dog always sleeps by my brother while he plays video games. It's so cute."] },
+          { q: '問7', sec: '第1問B', lines: ["W: The white fan is the slimmest, but the black one is the cheapest. Hmm.... Which to choose?"] },
+          { q: '問8', sec: '第2問', lines: ["W: So, what does your cat look like?", "M: He's gray with black stripes.", "W: Could you describe him in more detail?", "M: He has a long tail. Oh, and its tip is white.", "Question: Which is the man's cat?"] },
+          { q: '問9', sec: '第2問', lines: ["M: The girl holding the book looks like you.", "W: Actually, that's my best friend. I'm in the front.", "M: Ah, you're the one with the hat!", "W: That's right!", "Question: Which girl in the photo is the woman?"] },
+          { q: '問10', sec: '第2問', lines: ["W: Can you look on my desk for a white envelope?", "M: Is it the large one?", "W: No, it's smaller. Can you check under the computer?", "M: Yes, here it is.", "Question: Which envelope does the woman want?"] },
+          { q: '問11', sec: '第2問', lines: ["W: Can I reserve a private room for six people tonight?", "M: Sorry, it's already booked. But we do have two tables available in the main dining room.", "W: Do you have a window table?", "M: We sure do.", "Question: Which table will the woman probably reserve?"] },
+          { q: '問12', sec: '第3問', lines: ["M: I'll have a large cup of hot tea.", "W: Certainly. That'll be ¥400, but you can get a ¥30 discount if you have your own cup.", "M: Really? I didn't know that! I don't have one today, but I'll bring one next time.", "W: OK, great. Anything else?", "M: No, thank you."] },
+          { q: '問13', sec: '第3問', lines: ["M: I'm thinking about buying a piano. I've really been enjoying my piano lessons.", "W: That's great!", "M: But I don't want to disturb my neighbors when I practice at home.", "W: How about getting an electronic keyboard? You can control the volume of the music or even use headphones.", "M: That's a good idea! I'll get that instead!"] },
+          { q: '問14', sec: '第3問', lines: ["W: I'd like to buy a jacket this afternoon.", "M: Have you ever been to a second-hand shop?", "W: No...", "M: I went to one last week. You have to look around, but you can find some good bargains.", "W: That sounds like an adventure! Can you take me now?", "M: Sure, let's go!"] },
+          { q: '問15', sec: '第3問', lines: ["W: The moving company is coming soon.", "M: I thought that was later this afternoon.", "W: No, they'll be here in an hour. I'm putting everything here in the living room into boxes. Can you help me?", "M: OK, I'll just finish packing up the bedroom first.", "W: All right, I'll keep working in here then."] },
+          { q: '問16', sec: '第3問', lines: ["M: What will you do tomorrow?", "W: I'll visit my grandfather's horse farm. I'll go riding and then take a hike. Would you like to come?", "M: Sure, but I'll just take photos of you riding. I'm afraid of horses.", "W: Well, OK. After that, we can go hiking together.", "M: That sounds nice!"] },
+          { q: '問17', sec: '第3問', lines: ["W: Did you finish your homework?", "M: Yes. It took so long.", "W: Why? We just had to read two pages from the textbook.", "M: What? I thought the assignment was to write a report on our experiments.", "W: No, we were only told to read those pages for homework.", "M: Oh, I didn't do that."] }
+        ]
+      };
+
+      const DEFAULT_CARDS = [
+        { id: 'c_r8_1', year: 'R8', section: '第1問A', front: 'never hesitate to', back: 'ためらわずに〜する', example: 'Fred loves dancing, so he never hesitates to perform for his classmates.', done: false },
+        { id: 'c_r8_2', year: 'R8', section: '第3問', front: 'apply for membership', back: '会員に申し込む', example: "I'd like to apply for membership.", done: false },
+        { id: 'c_r8_3', year: 'R8', section: '第3問', front: 'confirm your reservation', back: '予約を確認する', example: "I'm afraid we can't confirm your reservation.", done: false },
+        { id: 'c_r7_1', year: 'R7', section: '第1問A', front: "doesn't accept bills", back: 'お札が使えない（紙幣を受け付けない）', example: "This ticket machine doesn't accept bills.", done: false },
+        { id: 'c_r7_2', year: 'R7', section: '第3問', front: 'wait in line', back: '列に並んで待つ', example: "So we don't have to wait in line?", done: false },
+        { id: 'c_r7_3', year: 'R7', section: '第3問', front: 'go straight through', back: 'そのまま真っ直ぐ通り抜ける', example: 'No, we can go straight through.', done: false },
+        { id: 'c_r6_1', year: 'R6', section: '第3問', front: 'second-hand shop', back: '古着屋・リサイクルショップ', example: 'Have you ever been to a second-hand shop?', done: false },
+        { id: 'c_r6_2', year: 'R6', section: '第3問', front: 'find some good bargains', back: '掘り出し物（お買い得品）を見つける', example: 'You have to look around, but you can find some good bargains.', done: false }
+      ];
+
+      // ==========================================
+      // 2. 安全な永続保存（IndexedDB + メモリフォールバック）
+      // ==========================================
+      const DB_NAME = 'kyotsu_listening_db_v3';
+      const DB_VERSION = 1;
+      let dbInstance = null;
+      const memStore = { settings: {}, audios: {}, memos: {}, cards: {} };
+
+      function openDB() {
+        return new Promise((resolve) => {
+          try {
+            if (!('indexedDB' in window) || !window.indexedDB) {
+              resolve(null);
+              return;
+            }
+            const req = window.indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+              if (!db.objectStoreNames.contains('audios')) db.createObjectStore('audios', { keyPath: 'year' });
+              if (!db.objectStoreNames.contains('memos')) db.createObjectStore('memos', { keyPath: 'id' });
+              if (!db.objectStoreNames.contains('cards')) db.createObjectStore('cards', { keyPath: 'id' });
+            };
+            req.onsuccess = function (e) {
+              dbInstance = e.target.result;
+              resolve(dbInstance);
+            };
+            req.onerror = function () {
+              resolve(null);
+            };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function dbPut(storeName, value) {
+        return new Promise((resolve) => {
+          try {
+            const keyField = storeName === 'settings' ? 'key' : storeName === 'audios' ? 'year' : 'id';
+            if (value && value[keyField] !== undefined) {
+              memStore[storeName][value[keyField]] = value;
+            }
+            if (!dbInstance) { resolve(false); return; }
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).put(value);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      function dbGet(storeName, key) {
+        return new Promise((resolve) => {
+          try {
+            if (!dbInstance) {
+              resolve(memStore[storeName][key] || null);
+              return;
+            }
+            const tx = dbInstance.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(key);
+            req.onsuccess = () => resolve(req.result || memStore[storeName][key] || null);
+            req.onerror = () => resolve(memStore[storeName][key] || null);
+          } catch (err) {
+            resolve(memStore[storeName][key] || null);
+          }
+        });
+      }
+
+      function dbGetAll(storeName) {
+        return new Promise((resolve) => {
+          try {
+            if (!dbInstance) {
+              resolve(Object.values(memStore[storeName]));
+              return;
+            }
+            const tx = dbInstance.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).getAll();
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve(Object.values(memStore[storeName]));
+          } catch (err) {
+            resolve(Object.values(memStore[storeName]));
+          }
+        });
+      }
+
+      function dbDelete(storeName, key) {
+        return new Promise((resolve) => {
+          try {
+            delete memStore[storeName][key];
+            if (!dbInstance) { resolve(true); return; }
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      function dbClear(storeName) {
+        return new Promise((resolve) => {
+          try {
+            memStore[storeName] = {};
+            if (!dbInstance) { resolve(true); return; }
+            const tx = dbInstance.transaction(storeName, 'readwrite');
+            tx.objectStore(storeName).clear();
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = () => resolve(false);
+          } catch (err) {
+            resolve(false);
+          }
+        });
+      }
+
+      // ==========================================
+      // 3. ユーティリティ
+      // ==========================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function speakText(text) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            showToast('この環境は合成音声に未対応です');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        } catch (err) {
+          showToast('読み上げに失敗しました');
+        }
+      }
+
+      function stopSpeak() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (err) {}
+      }
+
+      let confirmCallback = null;
+      function openConfirm(msg, onOk) {
+        confirmCallback = onOk;
+        document.getElementById('confirm-message').textContent = msg;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+
+      // ==========================================
+      // 4. アプリ状態
+      // ==========================================
+      let currentYear = 'R8';
+      let currentAudioUrl = null;
+      let pointA = null;
+      let pointB = null;
+      let isLooping = false;
+      let memos = [];
+      let cards = [];
+      let cardScope = 'year';
+      let cardFilter = 'all';
+      let filteredCards = [];
+      let cardIndex = 0;
+      let isFlipped = false;
+      let savedAudioYears = { R8: false, R7: false, R6: false };
+
+      const audioEl = document.getElementById('main-audio');
+      const seekBar = document.getElementById('seek-bar');
+
+      // ==========================================
+      // 5. 音声・年度管理
+      // ==========================================
+      async function refreshAudioDots() {
+        for (const yr of ['R8', 'R7', 'R6']) {
+          const rec = await dbGet('audios', yr);
+          const has = !!(rec && rec.blob);
+          savedAudioYears[yr] = has;
+          const dot = document.getElementById('dot-' + yr);
+          if (dot) dot.classList.toggle('visible', has);
+        }
+      }
+
+      async function loadAudioForYear(year) {
+        if (currentAudioUrl) {
+          try { URL.revokeObjectURL(currentAudioUrl); } catch (e) {}
+          currentAudioUrl = null;
+        }
+        audioEl.pause();
+        document.getElementById('play-pause-btn').textContent = '再生';
+        seekBar.value = 0;
+        document.getElementById('current-time').textContent = '00:00';
+        document.getElementById('duration-time').textContent = '00:00';
+
+        const rec = await dbGet('audios', year);
+        if (rec && rec.blob) {
+          currentAudioUrl = URL.createObjectURL(rec.blob);
+          audioEl.src = currentAudioUrl;
+          document.getElementById('audio-file-name').textContent = '保存済み: ' + (rec.name || year + '.mp3');
+          audioEl.load();
+        } else {
+          audioEl.removeAttribute('src');
+          audioEl.load();
+          document.getElementById('audio-file-name').textContent = '音声が未登録です（読み込むと端末内に自動保存されます）';
+        }
+      }
+
+      async function switchYear(year) {
+        currentYear = year;
+        await dbPut('settings', { key: 'lastYear', value: year });
+        document.querySelectorAll('.year-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.year === year);
+        });
+        document.getElementById('audio-panel-title').textContent = year + ' の音声データ';
+        document.getElementById('memo-list-title').textContent = '保存済み区間メモ（' + year + '）';
+        document.getElementById('script-title').textContent = year + ' 英文スクリプト（問1〜17）';
+        document.getElementById('scope-year-btn').textContent = year + 'のみ';
+        document.getElementById('bulk-year-select').value = year;
+        document.getElementById('add-year-select').value = year;
+
+        clearAB();
+        await loadAudioForYear(year);
+        renderMemos();
+        renderScript();
+        updateMasteryUI();
+        applyCardFilter(true);
+        renderCardList();
+      }
+
+      function updateABUI() {
+        const status = document.getElementById('ab-status');
+        if (pointA === null && pointB === null) {
+          status.textContent = '未設定';
+        } else {
+          const a = pointA !== null ? formatTime(pointA) : '--:--';
+          const b = pointB !== null ? formatTime(pointB) : '--:--';
+          status.textContent = a + ' 〜 ' + b;
+        }
+        document.getElementById('toggle-loop-btn').textContent = 'ループ: ' + (isLooping ? 'ON' : 'OFF');
+      }
+
+      function clearAB() {
+        pointA = null;
+        pointB = null;
+        isLooping = false;
+        updateABUI();
+      }
+
+      // ==========================================
+      // 6. A-B区間メモ
+      // ==========================================
+      function renderMemos() {
+        const list = document.getElementById('memo-list');
+        const yearMemos = memos.filter((m) => m.year === currentYear).sort((a, b) => a.a - b.a);
+        document.getElementById('memo-count').textContent = yearMemos.length + '件';
+        if (yearMemos.length === 0) {
+          list.innerHTML = '<div class="empty-msg">この年度の保存済みメモはありません</div>';
+          return;
+        }
+        list.innerHTML = '';
+        yearMemos.forEach((m) => {
+          const row = document.createElement('div');
+          row.className = 'memo-item';
+
+          const main = document.createElement('div');
+          main.className = 'memo-main';
+          main.innerHTML =
+            '<div class="memo-range">▶ ' + formatTime(m.a) + ' 〜 ' + formatTime(m.b) + '</div>' +
+            '<div class="memo-label">' + escapeHtml(m.label) + '</div>' +
+            (m.note ? '<div class="memo-note">' + escapeHtml(m.note) + '</div>' : '');
+
+          main.addEventListener('click', () => {
+            pointA = m.a;
+            pointB = m.b;
+            isLooping = true;
+            updateABUI();
+            if (audioEl.src) {
+              audioEl.currentTime = m.a;
+              audioEl.play().catch(() => {});
+              document.getElementById('play-pause-btn').textContent = '一時停止';
+              showToast('「' + m.label + '」をループ再生します');
+            } else {
+              showToast('先にこの年度のMP3を読み込んでください');
+            }
+          });
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-sm';
+          del.textContent = '✕';
+          del.addEventListener('click', () => {
+            openConfirm('この区間メモを削除しますか？', async () => {
+              memos = memos.filter((x) => x.id !== m.id);
+              await dbDelete('memos', m.id);
+              renderMemos();
+              showToast('メモを削除しました');
+            });
+          });
+
+          row.appendChild(main);
+          row.appendChild(del);
+          list.appendChild(row);
+        });
+      }
+
+      // ==========================================
+      // 7. スクリプト描画
+      // ==========================================
+      function renderScript() {
+        const container = document.getElementById('script-container');
+        const items = SCRIPTS[currentYear] || [];
+        container.innerHTML = '';
+
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'script-card';
+
+          const head = document.createElement('div');
+          head.className = 'script-card-head';
+          head.innerHTML = '<span class="script-badge">' + escapeHtml(item.sec) + ' ｜ ' + escapeHtml(item.q) + '</span>';
+
+          const playAllBtn = document.createElement('button');
+          playAllBtn.type = 'button';
+          playAllBtn.className = 'btn btn-soft-teal btn-sm';
+          playAllBtn.textContent = '🔊 全文再生';
+          playAllBtn.addEventListener('click', () => {
+            const cleaned = item.lines.map((l) => l.replace(/^[MW]:\s*/, '')).join(' ');
+            speakText(cleaned);
+          });
+          head.appendChild(playAllBtn);
+          card.appendChild(head);
+
+          item.lines.forEach((line) => {
+            const lineDiv = document.createElement('div');
+            lineDiv.className = 'script-line';
+
+            const txt = document.createElement('div');
+            txt.className = 'script-text';
+            txt.textContent = line;
+
+            const acts = document.createElement('div');
+            acts.className = 'script-actions';
+
+            const spkBtn = document.createElement('button');
+            spkBtn.type = 'button';
+            spkBtn.className = 'btn btn-sm';
+            spkBtn.textContent = '再生';
+            spkBtn.addEventListener('click', () => {
+              speakText(line.replace(/^[MW]:\s*/, '').replace(/^Question:\s*/, ''));
+            });
+
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.className = 'btn btn-soft-teal btn-sm';
+            addBtn.textContent = '+ カード';
+            addBtn.addEventListener('click', () => {
+              const cleanLine = line.replace(/^[MW]:\s*/, '').replace(/^Question:\s*/, '');
+              document.getElementById('add-year-select').value = currentYear;
+              document.getElementById('add-section-select').value = item.sec;
+              document.getElementById('add-front-input').value = '';
+              document.getElementById('add-back-input').value = '';
+              document.getElementById('add-example-input').value = cleanLine;
+              document.getElementById('bulk-panel').classList.add('hidden');
+              document.getElementById('add-card-panel').classList.remove('hidden');
+              activateTab('cards');
+              document.getElementById('add-front-input').focus();
+              showToast('例文をカード追加欄にセットしました');
+            });
+
+            acts.appendChild(spkBtn);
+            acts.appendChild(addBtn);
+            lineDiv.appendChild(txt);
+            lineDiv.appendChild(acts);
+            card.appendChild(lineDiv);
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      // ==========================================
+      // 8. フラッシュカード
+      // ==========================================
+      function getScopedCards() {
+        return cardScope === 'year' ? cards.filter((c) => c.year === currentYear) : cards.slice();
+      }
+
+      function highlightPhrase(sentence, phrase) {
+        const safe = escapeHtml(sentence || '');
+        const raw = String(phrase || '').trim();
+        if (!raw || raw.length < 2) return safe;
+        try {
+          const escaped = escapeHtml(raw).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp('(' + escaped + ')', 'gi');
+          return safe.replace(re, '<mark class="hl">$1</mark>');
+        } catch (err) {
+          return safe;
+        }
+      }
+
+      function updateMasteryUI() {
+        const scoped = getScopedCards();
+        const total = scoped.length;
+        const done = scoped.filter((c) => c.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const label = cardScope === 'year' ? currentYear : '全年度';
+        document.getElementById('mastery-title').textContent = '習得率（' + label + '）';
+        document.getElementById('mastery-text').textContent = done + ' / ' + total + ' (' + pct + '%)';
+        document.getElementById('mastery-bar').style.width = pct + '%';
+      }
+
+      function applyCardFilter(reset) {
+        const scoped = getScopedCards();
+        if (cardFilter === 'todo') filteredCards = scoped.filter((c) => !c.done);
+        else if (cardFilter === 'done') filteredCards = scoped.filter((c) => c.done);
+        else filteredCards = scoped;
+        if (reset || cardIndex >= filteredCards.length) cardIndex = 0;
+        renderFlashcard();
+      }
+
+      function renderFlashcard() {
+        const box = document.getElementById('fc-box');
+        isFlipped = false;
+        box.classList.remove('flipped');
+        document.getElementById('fc-front-view').classList.remove('hidden');
+        document.getElementById('fc-back-view').classList.add('hidden');
+        document.getElementById('fc-hint').textContent = 'タップして答えを見る';
+
+        if (filteredCards.length === 0) {
+          document.getElementById('fc-year-tag').textContent = cardScope === 'year' ? currentYear : '-';
+          document.getElementById('fc-sec-tag').textContent = '-';
+          document.getElementById('fc-index').textContent = '0 / 0';
+          document.getElementById('fc-front-text').textContent = '該当するカードがありません';
+          document.getElementById('fc-back-meaning').textContent = '---';
+          document.getElementById('fc-example-box').classList.add('hidden');
+          return;
+        }
+
+        const c = filteredCards[cardIndex];
+        document.getElementById('fc-year-tag').textContent = c.year || currentYear;
+        document.getElementById('fc-sec-tag').textContent = c.section || '第1問〜3問';
+        document.getElementById('fc-index').textContent = (cardIndex + 1) + ' / ' + filteredCards.length;
+        document.getElementById('fc-front-text').textContent = c.front;
+        document.getElementById('fc-back-meaning').textContent = c.back || '（意味未入力）';
+
+        const exBox = document.getElementById('fc-example-box');
+        const exText = document.getElementById('fc-example-text');
+        if (c.example && c.example.trim()) {
+          exText.innerHTML = highlightPhrase(c.example, c.front);
+          exBox.classList.remove('hidden');
+        } else {
+          exText.textContent = '';
+          exBox.classList.add('hidden');
+        }
+      }
+
+      function renderCardList() {
+        const list = document.getElementById('card-list');
+        const scoped = getScopedCards();
+        const label = cardScope === 'year' ? currentYear : '全年度';
+        document.getElementById('card-list-title').textContent = '登録カード一覧（' + label + '）';
+        document.getElementById('card-list-count').textContent = scoped.length + '件';
+
+        if (scoped.length === 0) {
+          list.innerHTML = '<div class="empty-msg">カードがありません</div>';
+          return;
+        }
+
+        list.innerHTML = '';
+        scoped.forEach((c) => {
+          const item = document.createElement('div');
+          item.className = 'card-list-item';
+
+          const info = document.createElement('div');
+          info.style.minWidth = '0';
+          info.style.flex = '1';
+          info.innerHTML =
+            '<div style="display:flex; align-items:center; gap:4px; overflow:hidden;">' +
+              '<span class="status-dot ' + (c.done ? 'done' : 'todo') + '"></span>' +
+              '<span class="fc-tag" style="flex-shrink:0;">' + escapeHtml(c.year) + ' ' + escapeHtml(c.section || '') + '</span>' +
+              '<strong style="font-size:12px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(c.front) + '</strong>' +
+            '</div>' +
+            '<div style="font-size:11px; color:#94a3b8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">' + escapeHtml(c.back) + '</div>';
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'btn btn-sm';
+          del.textContent = '✕';
+          del.addEventListener('click', () => {
+            openConfirm('このカードを削除しますか？', async () => {
+              cards = cards.filter((x) => x.id !== c.id);
+              await dbDelete('cards', c.id);
+              updateMasteryUI();
+              applyCardFilter(false);
+              renderCardList();
+            });
+          });
+
+          item.appendChild(info);
+          item.appendChild(del);
+          list.appendChild(item);
+        });
+      }
+
+      // ==========================================
+      // 9. タブ切り替え
+      // ==========================================
+      function activateTab(tabName) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+        const panel = document.getElementById('tab-' + tabName);
+        const btn = document.querySelector('.nav-btn[data-tab="' + tabName + '"]');
+        if (panel) panel.classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      // ==========================================
+      // 10. バックアップ（引き継ぎ）
+      // ==========================================
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('read error'));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'audio/mpeg';
+        const bin = atob(parts[1]);
+        const len = bin.length;
+        const arr = new Uint8Array(len);
+        for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function downloadJson(obj, filename) {
+        const blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      async function exportBackup(includeAudio) {
+        const status = document.getElementById('backup-status');
+        status.textContent = includeAudio ? '音声データを変換中...' : '書き出し中...';
+        try {
+          const payload = {
+            version: 3,
+            exportedAt: new Date().toISOString(),
+            lastYear: currentYear,
+            memos: memos,
+            cards: cards,
+            audios: {}
+          };
+          if (includeAudio) {
+            for (const yr of ['R8', 'R7', 'R6']) {
+              const rec = await dbGet('audios', yr);
+              if (rec && rec.blob) {
+                payload.audios[yr] = {
+                  name: rec.name || yr + '.mp3',
+                  dataUrl: await blobToDataUrl(rec.blob)
+                };
+              }
+            }
+          }
+          const d = new Date();
+          const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+          const fname = includeAudio
+            ? 'kyotsu_listening_full_' + stamp + '.json'
+            : 'kyotsu_listening_lite_' + stamp + '.json';
+          downloadJson(payload, fname);
+          status.textContent = '書き出しが完了しました';
+          showToast('バックアップファイルを保存しました');
+        } catch (err) {
+          status.textContent = '書き出しに失敗しました';
+          showToast('書き出しに失敗しました');
+        }
+      }
+
+      async function importBackup(file) {
+        const status = document.getElementById('backup-status');
+        status.textContent = '読み込み中...';
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (Array.isArray(data.memos)) {
+            await dbClear('memos');
+            memos = data.memos;
+            for (const m of memos) await dbPut('memos', m);
+          }
+          if (Array.isArray(data.cards)) {
+            await dbClear('cards');
+            cards = data.cards;
+            for (const c of cards) await dbPut('cards', c);
+          }
+          if (data.audios && typeof data.audios === 'object') {
+            for (const yr of ['R8', 'R7', 'R6']) {
+              const a = data.audios[yr];
+              if (a && a.dataUrl) {
+                const blob = dataUrlToBlob(a.dataUrl);
+                await dbPut('audios', { year: yr, name: a.name || yr + '.mp3', blob: blob });
+              }
+            }
+          }
+          await refreshAudioDots();
+          const targetYear = (data.lastYear === 'R8' || data.lastYear === 'R7' || data.lastYear === 'R6') ? data.lastYear : currentYear;
+          await switchYear(targetYear);
+          status.textContent = '復元が完了しました';
+          showToast('データをすべて復元しました');
+        } catch (err) {
+          status.textContent = 'ファイル形式が正しくありません';
+          showToast('復元に失敗しました');
+        }
+      }
+
+      // ==========================================
+      // 11. イベント登録 & 初期化
+      // ==========================================
+      function bindEvents() {
+        // 年度切り替え
+        document.querySelectorAll('.year-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchYear(btn.dataset.year));
+        });
+
+        // ナビゲーション
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+        });
+
+        // 音声読み込み
+        document.getElementById('audio-file-input').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          await dbPut('audios', { year: currentYear, name: file.name, blob: file });
+          await refreshAudioDots();
+          await loadAudioForYear(currentYear);
+          showToast(currentYear + ' の音声を保存しました');
+          e.target.value = '';
+        });
+
+        // プレーヤー操作
+        document.getElementById('play-pause-btn').addEventListener('click', () => {
+          if (!audioEl.src) { showToast('先にMP3音声を読み込んでください'); return; }
+          if (audioEl.paused) {
+            audioEl.play().catch(() => {});
+            document.getElementById('play-pause-btn').textContent = '一時停止';
+          } else {
+            audioEl.pause();
+            document.getElementById('play-pause-btn').textContent = '再生';
+          }
+        });
+
+        document.getElementById('rewind-btn').addEventListener('click', () => {
+          audioEl.currentTime = Math.max(0, audioEl.currentTime - 5);
+        });
+        document.getElementById('forward-btn').addEventListener('click', () => {
+          audioEl.currentTime = Math.min(audioEl.duration || 0, audioEl.currentTime + 5);
+        });
+
+        document.querySelectorAll('.speed-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const rate = parseFloat(btn.dataset.speed) || 1;
+            audioEl.playbackRate = rate;
+            document.querySelectorAll('.speed-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          });
+        });
+
+        audioEl.addEventListener('loadedmetadata', () => {
+          seekBar.max = audioEl.duration || 100;
+          document.getElementById('duration-time').textContent = formatTime(audioEl.duration);
+        });
+
+        audioEl.addEventListener('timeupdate', () => {
+          if (!isNaN(audioEl.currentTime)) {
+            seekBar.value = audioEl.currentTime;
+            document.getElementById('current-time').textContent = formatTime(audioEl.currentTime);
+            if (isLooping && pointA !== null && pointB !== null && pointB > pointA) {
+              if (audioEl.currentTime >= pointB) {
+                audioEl.currentTime = pointA;
+              }
+            }
+          }
+        });
+
+        audioEl.addEventListener('ended', () => {
+          document.getElementById('play-pause-btn').textContent = '再生';
+        });
+
+        seekBar.addEventListener('input', () => {
+          if (audioEl.src) audioEl.currentTime = parseFloat(seekBar.value) || 0;
+        });
+
+        // A-Bリピート
+        document.getElementById('set-a-btn').addEventListener('click', () => {
+          pointA = audioEl.currentTime || 0;
+          updateABUI();
+          showToast('A点を ' + formatTime(pointA) + ' に設定');
+        });
+        document.getElementById('set-b-btn').addEventListener('click', () => {
+          const t = audioEl.currentTime || 0;
+          if (pointA === null) pointA = Math.max(0, t - 5);
+          if (t <= pointA) { showToast('B点はA点より後にしてください'); return; }
+          pointB = t;
+          isLooping = true;
+          updateABUI();
+          showToast('B点を ' + formatTime(pointB) + ' に設定（ループON）');
+        });
+        document.getElementById('toggle-loop-btn').addEventListener('click', () => {
+          if (pointA === null || pointB === null) { showToast('A点とB点を設定してください'); return; }
+          isLooping = !isLooping;
+          updateABUI();
+        });
+        document.getElementById('clear-ab-btn').addEventListener('click', clearAB);
+
+        // メモ保存
+        document.getElementById('save-memo-btn').addEventListener('click', async () => {
+          if (pointA === null || pointB === null || pointB <= pointA) {
+            showToast('先にA点とB点を設定してください');
+            return;
+          }
+          const label = document.getElementById('memo-label-input').value.trim() || ('区間 ' + formatTime(pointA));
+          const note = document.getElementById('memo-note-input').value.trim();
+          const newMemo = { id: 'm_' + Date.now(), year: currentYear, a: pointA, b: pointB, label: label, note: note };
+          memos.push(newMemo);
+          await dbPut('memos', newMemo);
+          document.getElementById('memo-label-input').value = '';
+          document.getElementById('memo-note-input').value = '';
+          renderMemos();
+          showToast('区間メモを保存しました');
+        });
+
+        // 簡易録音
+        let mediaRecorder = null;
+        let recChunks = [];
+        const recStartBtn = document.getElementById('rec-start-btn');
+        const recStopBtn = document.getElementById('rec-stop-btn');
+        const recAudio = document.getElementById('rec-audio');
+        const recStatus = document.getElementById('rec-status');
+
+        recStartBtn.addEventListener('click', async () => {
+          try {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+              showToast('この環境は録音に未対応です');
+              return;
+            }
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            recChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = (ev) => {
+              if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+            };
+            mediaRecorder.onstop = () => {
+              const blob = new Blob(recChunks, { type: 'audio/webm' });
+              recAudio.src = URL.createObjectURL(blob);
+              recAudio.classList.remove('hidden');
+              stream.getTracks().forEach((t) => t.stop());
+              recStatus.textContent = '録音完了';
+            };
+            mediaRecorder.start();
+            recStartBtn.disabled = true;
+            recStopBtn.disabled = false;
+            recStatus.textContent = '録音中...';
+          } catch (err) {
+            showToast('マイクの使用が許可されませんでした');
+          }
+        });
+
+        recStopBtn.addEventListener('click', () => {
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+          recStartBtn.disabled = false;
+          recStopBtn.disabled = true;
+        });
+
+        // TTS停止
+        document.getElementById('stop-tts-btn').addEventListener('click', stopSpeak);
+
+        // フラッシュカード操作
+        document.getElementById('fc-box').addEventListener('click', (e) => {
+          if (e.target.closest('#fc-speak-btn') || e.target.closest('#fc-example-speak-btn')) return;
+          if (filteredCards.length === 0) return;
+          isFlipped = !isFlipped;
+          const box = document.getElementById('fc-box');
+          box.classList.toggle('flipped', isFlipped);
+          document.getElementById('fc-front-view').classList.toggle('hidden', isFlipped);
+          document.getElementById('fc-back-view').classList.toggle('hidden', !isFlipped);
+          document.getElementById('fc-hint').textContent = isFlipped ? 'タップで表面に戻る' : 'タップして答えを見る';
+        });
+
+        document.getElementById('fc-speak-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (filteredCards[cardIndex]) speakText(filteredCards[cardIndex].front);
+        });
+
+        document.getElementById('fc-example-speak-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const c = filteredCards[cardIndex];
+          if (c && c.example) speakText(c.example);
+        });
+
+        const judge = async (done) => {
+          const c = filteredCards[cardIndex];
+          if (!c) return;
+          c.done = done;
+          await dbPut('cards', c);
+          updateMasteryUI();
+          renderCardList();
+          if (cardIndex < filteredCards.length - 1) cardIndex++;
+          applyCardFilter(false);
+        };
+        document.getElementById('fc-todo-btn').addEventListener('click', () => judge(false));
+        document.getElementById('fc-done-btn').addEventListener('click', () => judge(true));
+        document.getElementById('fc-next-btn').addEventListener('click', () => {
+          if (filteredCards.length === 0) return;
+          cardIndex = (cardIndex + 1) % filteredCards.length;
+          renderFlashcard();
+        });
+
+        // スコープ & フィルタ
+        document.querySelectorAll('[data-scope]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            cardScope = btn.dataset.scope;
+            document.querySelectorAll('[data-scope]').forEach((b) => b.classList.toggle('active', b === btn));
+            updateMasteryUI();
+            applyCardFilter(true);
+            renderCardList();
+          });
+        });
+
+        document.querySelectorAll('[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            cardFilter = btn.dataset.filter;
+            document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+            applyCardFilter(true);
+          });
+        });
+
+        // 一括登録パネル
+        document.getElementById('toggle-bulk-btn').addEventListener('click', () => {
+          document.getElementById('add-card-panel').classList.add('hidden');
+          document.getElementById('bulk-panel').classList.toggle('hidden');
+        });
+        document.getElementById('cancel-bulk-btn').addEventListener('click', () => {
+          document.getElementById('bulk-panel').classList.add('hidden');
+        });
+        document.getElementById('copy-template-btn').addEventListener('click', () => {
+          const sample =
+            'never hesitate to | ためらわずに〜する | Fred loves dancing, so he never hesitates to perform for his classmates. | 第1問A\n' +
+            "confirm your reservation | 予約を確認する | I'm afraid we can't confirm your reservation. | 第3問";
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = sample;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast('入力例をコピーしました');
+          } catch (err) {
+            showToast('コピーできませんでした');
+          }
+        });
+        document.getElementById('submit-bulk-btn').addEventListener('click', async () => {
+          const raw = document.getElementById('bulk-textarea').value;
+          const targetYear = document.getElementById('bulk-year-select').value || currentYear;
+          const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+          if (lines.length === 0) { showToast('リストを貼り付けてください'); return; }
+          let added = 0;
+          const ts = Date.now();
+          for (let i = 0; i < lines.length; i++) {
+            const sep = lines[i].indexOf('|') !== -1 ? '|' : '\t';
+            const parts = lines[i].split(sep).map((p) => p.trim());
+            const front = parts[0] || '';
+            if (!front) continue;
+            const c = {
+              id: 'c_' + ts + '_' + i,
+              year: targetYear,
+              section: parts[3] || '第1問〜3問',
+              front: front,
+              back: parts[1] || '',
+              example: parts[2] || '',
+              done: false
+            };
+            cards.unshift(c);
+            await dbPut('cards', c);
+            added++;
+          }
+          document.getElementById('bulk-textarea').value = '';
+          document.getElementById('bulk-panel').classList.add('hidden');
+          if (targetYear !== currentYear && cardScope === 'year') {
+            await switchYear(targetYear);
+          } else {
+            updateMasteryUI();
+            applyCardFilter(true);
+            renderCardList();
+          }
+          showToast(targetYear + ' に ' + added + '件 登録しました');
+        });
+
+        // 単体追加パネル
+        document.getElementById('toggle-add-btn').addEventListener('click', () => {
+          document.getElementById('bulk-panel').classList.add('hidden');
+          document.getElementById('add-card-panel').classList.toggle('hidden');
+        });
+        document.getElementById('cancel-add-btn').addEventListener('click', () => {
+          document.getElementById('add-card-panel').classList.add('hidden');
+        });
+        document.getElementById('submit-add-btn').addEventListener('click', async () => {
+          const front = document.getElementById('add-front-input').value.trim();
+          if (!front) { showToast('単語・フレーズを入力してください'); return; }
+          const year = document.getElementById('add-year-select').value || currentYear;
+          const c = {
+            id: 'c_' + Date.now(),
+            year: year,
+            section: document.getElementById('add-section-select').value || '第1問A',
+            front: front,
+            back: document.getElementById('add-back-input').value.trim(),
+            example: document.getElementById('add-example-input').value.trim(),
+            done: false
+          };
+          cards.unshift(c);
+          await dbPut('cards', c);
+          document.getElementById('add-front-input').value = '';
+          document.getElementById('add-back-input').value = '';
+          document.getElementById('add-example-input').value = '';
+          document.getElementById('add-card-panel').classList.add('hidden');
+          if (year !== currentYear && cardScope === 'year') {
+            await switchYear(year);
+          } else {
+            updateMasteryUI();
+            applyCardFilter(true);
+            renderCardList();
+          }
+          showToast('カードを追加しました');
+        });
+
+        // 引き継ぎモーダル
+        document.getElementById('open-backup-btn').addEventListener('click', () => {
+          document.getElementById('backup-status').textContent = '';
+          document.getElementById('backup-modal').classList.add('open');
+        });
+        document.getElementById('close-backup-btn').addEventListener('click', () => {
+          document.getElementById('backup-modal').classList.remove('open');
+        });
+        document.getElementById('export-full-btn').addEventListener('click', () => exportBackup(true));
+        document.getElementById('export-lite-btn').addEventListener('click', () => exportBackup(false));
+        document.getElementById('import-file-input').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          await importBackup(f);
+          e.target.value = '';
+        });
+
+        // 確認モーダル
+        document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+          confirmCallback = null;
+          document.getElementById('confirm-modal').classList.remove('open');
+        });
+        document.getElementById('confirm-ok-btn').addEventListener('click', async () => {
+          const cb = confirmCallback;
+          confirmCallback = null;
+          document.getElementById('confirm-modal').classList.remove('open');
+          if (cb) await cb();
+        });
+      }
+
+      async function init() {
+        await openDB();
+        const storedMemos = await dbGetAll('memos');
+        memos = storedMemos;
+
+        const storedCards = await dbGetAll('cards');
+        if (storedCards.length > 0) {
+          cards = storedCards;
+        } else {
+          cards = DEFAULT_CARDS.slice();
+          for (const c of cards) await dbPut('cards', c);
+        }
+
+        const lastYearRec = await dbGet('settings', 'lastYear');
+        const initialYear = (lastYearRec && (lastYearRec.value === 'R8' || lastYearRec.value === 'R7' || lastYearRec.value === 'R6'))
+          ? lastYearRec.value
+          : 'R8';
+
+        bindEvents();
+        await refreshAudioDots();
+        await switchYear(initialYear);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch((err) => console.log('Service Worker failed:', err));
+    });
+  }
+</script>
+
+</body>
+</html>
