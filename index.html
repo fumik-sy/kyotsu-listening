@@ -628,6 +628,18 @@
       border: 1px solid var(--border);
     }
 
+    .fc-tag-word {
+      color: #b7ff75;
+      border-color: rgba(88, 204, 2, 0.45);
+      background: var(--green-soft);
+    }
+
+    .fc-tag-phrase {
+      color: #ffd180;
+      border-color: rgba(255, 150, 0, 0.45);
+      background: var(--orange-soft);
+    }
+
     .fc-front-text {
       font-size: 26px;
       font-weight: 800;
@@ -1007,6 +1019,11 @@
           <button type="button" class="pill-btn" data-filter="todo">まだ</button>
           <button type="button" class="pill-btn" data-filter="done">覚えた</button>
         </div>
+        <div class="pill-group">
+          <button type="button" class="pill-btn active" data-type="all">全種</button>
+          <button type="button" class="pill-btn" data-type="word">単語</button>
+          <button type="button" class="pill-btn" data-type="phrase">フレーズ</button>
+        </div>
       </div>
 
       <!-- 一括登録フォーム -->
@@ -1064,6 +1081,7 @@
         <div class="fc-meta">
           <div style="display:flex; gap:6px;">
             <span id="fc-year-tag" class="fc-tag">R8</span>
+            <span id="fc-type-tag" class="fc-tag fc-tag-word">単語</span>
             <span id="fc-sec-tag" class="fc-tag">第1問A</span>
           </div>
           <span id="fc-index">0 / 0</span>
@@ -1423,6 +1441,7 @@
       let cards = [];
       let cardScope = 'year';
       let cardFilter = 'all';
+      let cardTypeFilter = 'all'; // 'all' | 'word' | 'phrase'
       let filteredCards = [];
       let cardIndex = 0;
       let isFlipped = false;
@@ -1642,10 +1661,32 @@
       }
 
       // ==========================================
-      // 8. フラッシュカード
+      // 8. フラッシュカード（単語優先・種別選択対応）
       // ==========================================
+      function getCardType(card) {
+        const text = String((card && card.front) || '').trim();
+        // スペースが含まれる場合はフレーズ、1語（ハイフン含む）の場合は単語
+        return /\s/.test(text) ? 'phrase' : 'word';
+      }
+
+      function sortCardsWordFirst(list) {
+        return list.slice().sort((a, b) => {
+          const typeA = getCardType(a) === 'word' ? 0 : 1;
+          const typeB = getCardType(b) === 'word' ? 0 : 1;
+          if (typeA !== typeB) return typeA - typeB;
+          return 0; // 同じ種別内では現在の順序を維持
+        });
+      }
+
       function getScopedCards() {
-        return cardScope === 'year' ? cards.filter((c) => c.year === currentYear) : cards.slice();
+        const base = cardScope === 'year' ? cards.filter((c) => c.year === currentYear) : cards.slice();
+        return sortCardsWordFirst(base);
+      }
+
+      function getTypeFilteredCards(list) {
+        if (cardTypeFilter === 'word') return list.filter((c) => getCardType(c) === 'word');
+        if (cardTypeFilter === 'phrase') return list.filter((c) => getCardType(c) === 'phrase');
+        return list;
       }
 
       function highlightPhrase(sentence, phrase) {
@@ -1662,18 +1703,19 @@
       }
 
       function updateMasteryUI() {
-        const scoped = getScopedCards();
+        const scoped = getTypeFilteredCards(getScopedCards());
         const total = scoped.length;
         const done = scoped.filter((c) => c.done).length;
         const pct = total ? Math.round((done / total) * 100) : 0;
-        const label = cardScope === 'year' ? currentYear : '全年度';
-        document.getElementById('mastery-title').textContent = '習得率（' + label + '）';
+        const scopeLabel = cardScope === 'year' ? currentYear : '全年度';
+        const typeLabel = cardTypeFilter === 'word' ? '・単語' : cardTypeFilter === 'phrase' ? '・フレーズ' : '';
+        document.getElementById('mastery-title').textContent = '習得率（' + scopeLabel + typeLabel + '）';
         document.getElementById('mastery-text').textContent = done + ' / ' + total + ' (' + pct + '%)';
         document.getElementById('mastery-bar').style.width = pct + '%';
       }
 
       function applyCardFilter(reset) {
-        const scoped = getScopedCards();
+        const scoped = getTypeFilteredCards(getScopedCards());
         if (cardFilter === 'todo') filteredCards = scoped.filter((c) => !c.done);
         else if (cardFilter === 'done') filteredCards = scoped.filter((c) => c.done);
         else filteredCards = scoped;
@@ -1689,8 +1731,12 @@
         document.getElementById('fc-back-view').classList.add('hidden');
         document.getElementById('fc-hint').textContent = 'タップして答えを見る';
 
+        const typeTag = document.getElementById('fc-type-tag');
+
         if (filteredCards.length === 0) {
           document.getElementById('fc-year-tag').textContent = cardScope === 'year' ? currentYear : '-';
+          typeTag.textContent = cardTypeFilter === 'word' ? '単語' : cardTypeFilter === 'phrase' ? 'フレーズ' : '-';
+          typeTag.className = 'fc-tag';
           document.getElementById('fc-sec-tag').textContent = '-';
           document.getElementById('fc-index').textContent = '0 / 0';
           document.getElementById('fc-front-text').textContent = '該当するカードがありません';
@@ -1700,7 +1746,10 @@
         }
 
         const c = filteredCards[cardIndex];
+        const isWord = getCardType(c) === 'word';
         document.getElementById('fc-year-tag').textContent = c.year || currentYear;
+        typeTag.textContent = isWord ? '単語' : 'フレーズ';
+        typeTag.className = 'fc-tag ' + (isWord ? 'fc-tag-word' : 'fc-tag-phrase');
         document.getElementById('fc-sec-tag').textContent = c.section || '第1問〜3問';
         document.getElementById('fc-index').textContent = (cardIndex + 1) + ' / ' + filteredCards.length;
         document.getElementById('fc-front-text').textContent = c.front;
@@ -1719,9 +1768,10 @@
 
       function renderCardList() {
         const list = document.getElementById('card-list');
-        const scoped = getScopedCards();
-        const label = cardScope === 'year' ? currentYear : '全年度';
-        document.getElementById('card-list-title').textContent = '登録カード一覧（' + label + '）';
+        const scoped = getTypeFilteredCards(getScopedCards());
+        const scopeLabel = cardScope === 'year' ? currentYear : '全年度';
+        const typeLabel = cardTypeFilter === 'word' ? '・単語' : cardTypeFilter === 'phrase' ? '・フレーズ' : '';
+        document.getElementById('card-list-title').textContent = '登録カード一覧（' + scopeLabel + typeLabel + '）';
         document.getElementById('card-list-count').textContent = scoped.length + '件';
 
         if (scoped.length === 0) {
@@ -1731,6 +1781,7 @@
 
         list.innerHTML = '';
         scoped.forEach((c) => {
+          const isWord = getCardType(c) === 'word';
           const item = document.createElement('div');
           item.className = 'card-list-item';
 
@@ -1740,6 +1791,7 @@
           info.innerHTML =
             '<div style="display:flex; align-items:center; gap:5px; overflow:hidden;">' +
               '<span class="status-dot ' + (c.done ? 'done' : 'todo') + '"></span>' +
+              '<span class="fc-tag ' + (isWord ? 'fc-tag-word' : 'fc-tag-phrase') + '" style="flex-shrink:0;">' + (isWord ? '単語' : 'フレーズ') + '</span>' +
               '<span class="fc-tag" style="flex-shrink:0;">' + escapeHtml(c.year) + ' ' + escapeHtml(c.section || '') + '</span>' +
               '<strong style="font-size:13px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(c.front) + '</strong>' +
             '</div>' +
@@ -2088,7 +2140,7 @@
           renderFlashcard();
         });
 
-        // スコープ & フィルタ
+        // スコープ & フィルタ & 種別フィルタ
         document.querySelectorAll('[data-scope]').forEach((btn) => {
           btn.addEventListener('click', () => {
             cardScope = btn.dataset.scope;
@@ -2107,6 +2159,16 @@
           });
         });
 
+        document.querySelectorAll('[data-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            cardTypeFilter = btn.dataset.type;
+            document.querySelectorAll('[data-type]').forEach((b) => b.classList.toggle('active', b === btn));
+            updateMasteryUI();
+            applyCardFilter(true);
+            renderCardList();
+          });
+        });
+
         // 一括登録パネル
         document.getElementById('toggle-bulk-btn').addEventListener('click', () => {
           document.getElementById('add-card-panel').classList.add('hidden');
@@ -2117,6 +2179,7 @@
         });
         document.getElementById('copy-template-btn').addEventListener('click', () => {
           const sample =
+            'hesitate | ためらう | Fred loves dancing, so he never hesitates to perform for his classmates. | 第1問A\n' +
             'never hesitate to | ためらわずに〜する | Fred loves dancing, so he never hesitates to perform for his classmates. | 第1問A\n' +
             "confirm your reservation | 予約を確認する | I'm afraid we can't confirm your reservation. | 第3問";
           try {
@@ -2152,7 +2215,7 @@
               example: parts[2] || '',
               done: false
             };
-            cards.unshift(c);
+            cards.push(c);
             await dbPut('cards', c);
             added++;
           }
@@ -2189,7 +2252,7 @@
             example: document.getElementById('add-example-input').value.trim(),
             done: false
           };
-          cards.unshift(c);
+          cards.push(c);
           await dbPut('cards', c);
           document.getElementById('add-front-input').value = '';
           document.getElementById('add-back-input').value = '';
