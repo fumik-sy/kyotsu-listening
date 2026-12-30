@@ -791,6 +791,7 @@
       <div class="app-title-group">
         <h1 class="app-title">共通テスト リスニング対策</h1>
         <p class="app-subtitle">大問1〜3 ｜ R8・R7・R6 連動版</p>
+        <div id="countdown-badge" style="font-size:12px; font-weight:bold; color:#14b8a6; background:rgba(20,184,166,0.15); padding:4px 10px; border-radius:999px; display:inline-block; margin-top:4px;"></div>
       </div>
       <button id="open-backup-btn" class="btn-backup" type="button">
         <span>⇄</span>
@@ -2201,6 +2202,26 @@
         .catch((err) => console.log('Service Worker failed:', err));
     });
   }
+</script>
+
+<script>
+  (function() {
+    // 試験日を設定（例：2027年1月16日）
+    const examDate = new Date('2027-01-16T00:00:00+09:00');
+    const now = new Date();
+    const diffTime = examDate - now;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const el = document.getElementById('countdown-badge');
+    if (el) {
+      if (diffDays > 0) {
+        el.textContent = `本番まで あと ${diffDays} 日`;
+      } else if (diffDays === 0) {
+        el.textContent = 'いよいよ本番当日！';
+      } else {
+        el.textContent = 'お疲れさまでした！';
+      }
+    }
+  })();
 </script>
 
 </body>
